@@ -1,0 +1,27 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\title{A Conditional Holographic Bidegree Bound for Cellular Repair and Morphogenesis}
+\author{Vladimir Kulanov}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Machine-checked cross-domain formalization in Lean 4 (leanprover/lean4:v4.36.0) uniting Aging Biology & Cellular Repair × Bioelectricity & Morphogenesis × Cosmology & Holography × Non-Equilibrium Thermodynamics × Algebraic Geometry. Предлагается условная дискретная модель: возрастные потери, восстановление клеток и морфогенез расходуют общий энтропийный бюджет, ограниченный квадратом эффективного радиуса. Квадрат сопоставлен размерности пространства сечений O(d,d) на P¹×P¹. Доказано ограничение на число событий и точная граница обмена между затратами на восстановление и морфогенез. Физические предпосылки модели не выводятся из теоремы.
+\end{abstract}
+\section{Introduction and Motivation}
+Aging can be represented in a deliberately coarse-grained accounting model by a nonnegative reserve already committed to accumulated damage or maintenance. Repair events and bioelectrically coordinated morphogenetic events then compete for a finite entropy-production allowance. The proposed theorem asks what follows if this allowance also obeys an area-like, or holographic, ceiling. Here “holographic” names an assumed square-radius capacity law; it does not assert that a gravitational holographic principle has been established for cells.
+
+Algebraic geometry supplies a precise discrete capacity with the same square form: the space of bidegree-(d,d) sections of O(d,d) on P¹×P¹ has dimension (d+1)². Using that dimension as a model capacity connects an independently defined geometric mode count to the thermodynamic accounting problem. The resulting bound is a conditional mathematical statement about shared resources, not an empirical prediction or a claim of a previously verified biological mechanism.
+\section{Mathematical Model and Statement}
+$$ \begin{gathered}C_d:=\dim H^0(\mathbb P^1\!\times\!\mathbb P^1,\mathcal O(d,d))=(d+1)^2,\\r\le d+1,\quad d\le D,\quad q,p\ge1,\quad a+qR+pM\le E\le r^2\\\Longrightarrow\quad R+M\le C_d-a,\qquad qR\le C_d-a-pM,\qquad C_d\le C_D.\end{gathered} $$
+Let a denote the aging-related committed cost, R the number of repair events, M the number of morphogenetic events, and q and p their respective positive integer costs. Let E be the available entropy-accounting budget and r an effective radius, all in normalized integer units. Assume the second-law-inspired accounting inequality a+qR+pM≤E and the model-specific area ceiling E≤r². Choose a bidegree d for which r≤d+1. The algebraic-geometric capacity is C_d=(d+1)²; its interpretation as a section-space dimension motivates the definition but is not itself formalized in the Lean code.
+
+Multiplication is monotone on natural numbers, so r≤d+1 gives r²≤C_d. Chaining the budget inequalities yields a+qR+pM≤C_d. Since q,p≥1, the event count obeys R+M≤C_d−a; rearranging the same natural-number inequality gives the sharper weighted tradeoff qR≤C_d−a−pM. Finally d≤D implies d+1≤D+1 and hence C_d≤C_D. Natural-number subtraction is truncated, but the established budget inequality ensures that each displayed subtraction has sufficient capacity.
+\section{Formalization Architecture in Lean 4}
+The theorem and supporting lemmas are formalized in \texttt{Module/Proof.lean} and checked via \texttt{Challenge.lean} using pure Lean 4 core tactics without \texttt{sorry} or custom axioms.
+\section{Examples and Limitations}
+For d=3, take r=4, a=2, q=2, p=3, R=4, M=2, and E=16. Then a+qR+pM=2+8+6=16=r²=C₃. The weighted tradeoff is attained exactly: qR=8=C₃−a−pM. The event-count bound is 6≤14. Costs, entropy, radius, and section counts are abstract normalized quantities: the model does not establish a biological entropy cost per event, a cellular holographic law, or a correspondence between molecular degrees of freedom and algebraic sections. The Lean proofs verify the conditional arithmetic bounds, not those physical assumptions or the algebraic-geometric dimension formula.
+\section{Verification and Reproducibility}
+Pinned to \texttt{leanprover/lean4:v4.36.0}. Verified via \texttt{lake build} and UARQP Quality Gate.
+\end{document}
